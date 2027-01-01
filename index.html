@@ -137,7 +137,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 8px;
       list-style: none;
       margin: 0;
       padding: 0;
@@ -146,14 +146,23 @@
     .nav-links a {
       text-decoration: none;
       color: var(--ink-muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 500;
-      transition: color 0.18s ease;
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: color 0.18s ease, background-color 0.18s ease;
+      white-space: nowrap;
     }
 
-    .nav-links a:hover,
+    .nav-links a:hover {
+      color: var(--sage-dark);
+      background-color: rgba(243, 226, 216, 0.45);
+    }
+
     .nav-links a.active {
       color: var(--sage-dark);
+      background-color: var(--sage-soft);
+      font-weight: 600;
     }
 
     .menu-toggle {
@@ -1618,7 +1627,7 @@
     }
   </style>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
@@ -1647,6 +1656,7 @@
 
       <nav aria-label="Primary">
         <ul class="nav-links" id="primaryNav">
+          <li><a href="#top" class="active">Home</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#classes">Classes</a></li>
           <li><a href="#schedule">Schedule</a></li>
@@ -1684,7 +1694,7 @@
               <path d="M40 55C26 54 15 48 9 41C12 55 24 63 40 64C56 63 68 55 71 41C65 48 54 54 40 55Z" stroke="#C48A84" stroke-width="1.6"/>
             </svg>
           </div>
-          <h1 class="intro-heading-fixed">Traditional Ashtanga Yoga in a serene temple sanctuary.</h1>
+          <h1 class="intro-heading-fixed">Traditional Ashtanga Yoga in a serene temple sanctuary</h1>
           <p class="hero-lead">
             Ashtanga Yoga classes for all levels led by Dae Kim, RYT in the peaceful setting of Mu Ryang Sa Temple in Palolo Valley, minutes from Waikiki. Scheduled led classes and private sessions are available upon request.
           </p>
@@ -1715,7 +1725,7 @@
       <div class="container">
         <div class="section-header">
           <div class="section-kicker">All Levels Welcome</div>
-          <h2 id="levels-heading">Meet your practice where you are today.</h2>
+          <h2 id="levels-heading">Meet your practice where you are today</h2>
           <p>Classes are intentionally small and focused—no idle chit-chat, just fresh air, quiet space, and supportive guidance.</p>
         </div>
         <div class="grid-3">
@@ -2203,6 +2213,51 @@
           });
         });
       }
+
+      // Active nav highlight (click + scroll-spy)
+      const navAnchors = Array.from(document.querySelectorAll('#primaryNav a[href^="#"]'));
+      const sectionIds = ["about", "classes", "schedule", "locations", "contact"];
+      const sections = sectionIds
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      function setActiveNav(targetHash) {
+        navAnchors.forEach((a) => {
+          const isActive = a.getAttribute("href") === targetHash;
+          a.classList.toggle("active", isActive);
+          if (isActive) {
+            a.setAttribute("aria-current", "page");
+          } else {
+            a.removeAttribute("aria-current");
+          }
+        });
+      }
+
+      navAnchors.forEach((a) => {
+        a.addEventListener("click", () => {
+          setActiveNav(a.getAttribute("href"));
+        });
+      });
+
+      const updateActiveOnScroll = () => {
+        const scrollY = window.scrollY;
+        const nearBottom = window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40;
+        if (nearBottom) {
+          setActiveNav("#contact");
+          return;
+        }
+        const offset = scrollY + 130;
+        let current = "#top";
+        for (const sec of sections) {
+          if (sec.offsetTop <= offset) {
+            current = "#" + sec.id;
+          }
+        }
+        setActiveNav(current);
+      };
+
+      window.addEventListener("scroll", updateActiveOnScroll, { passive: true });
+      updateActiveOnScroll();
 
       // Class filter chips
       const chips = document.querySelectorAll(".chip[data-filter]");
