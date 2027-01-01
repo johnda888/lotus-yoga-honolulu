@@ -241,7 +241,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 32%;
+      object-position: center 30%;
       filter: grayscale(80%) sepia(10%) brightness(1.24) contrast(0.98);
       display: block;
     }
@@ -260,7 +260,7 @@
       z-index: 2;
       width: 100%;
       max-width: 1120px;
-      padding: clamp(24px, 4.5vh, 48px) 24px clamp(38px, 6.5vh, 68px);
+      padding: clamp(24px, 4.5vh, 48px) 24px 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -282,32 +282,22 @@
     }
 
     .splash-subtitle {
+      position: absolute;
+      z-index: 3;
+      bottom: clamp(18px, 4.5%, 36px);
+      left: 0;
+      right: 0;
+      margin: 0;
+      text-align: center;
+      line-height: 1.1;
       font-family: var(--sans);
       font-weight: 400;
-      font-size: clamp(0.95rem, 2.15vw, 1.5rem);
-      letter-spacing: 0.4em;
-      text-indent: 0.4em;
+      font-size: clamp(0.92rem, 2vw, 1.4rem);
+      letter-spacing: 0.42em;
+      text-indent: 0.42em;
       text-transform: uppercase;
-      color: rgba(255, 253, 249, 0.95);
-      text-shadow: 0 2px 18px rgba(28, 22, 18, 0.56), 0 1px 5px rgba(28, 22, 18, 0.30);
-    }
-
-    .splash-scroll-hint {
-      position: absolute;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 3;
-      color: rgba(255, 253, 249, 0.72);
-      text-decoration: none;
-      font-size: 0.85rem;
-      line-height: 1;
-      transition: color 0.18s ease, transform 0.18s ease;
-    }
-
-    .splash-scroll-hint:hover {
-      color: #FFFDF9;
-      transform: translate(-50%, 2px);
+      color: rgba(255, 253, 249, 0.96);
+      text-shadow: 0 2px 20px rgba(20, 14, 10, 0.8), 0 1px 6px rgba(20, 14, 10, 0.55);
     }
 
     .hero-centered {
@@ -1675,9 +1665,8 @@
       <div class="splash-overlay" aria-hidden="true"></div>
       <div class="splash-content">
         <div class="splash-title">Lotus Yoga</div>
-        <div class="splash-subtitle">Honolulu</div>
       </div>
-      <a class="splash-scroll-hint" href="#intro" aria-label="Scroll to introduction">&#8595;</a>
+      <div class="splash-subtitle">Honolulu</div>
     </section>
 
     <!-- Editorial Intro (no repeated hero image) -->
