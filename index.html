@@ -5,25 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Traditional Ashtanga Yoga classes for all levels with Dae Kim, RYT in Honolulu, Hawaii at Mu Ryang Sa Temple in Palolo Valley. Private sessions available upon request." />
   <title>Lotus Yoga Honolulu — Traditional Ashtanga Yoga in Honolulu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Nunito+Sans:ital,opsz,wght@0,6..12,400..700;1,6..12,400&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #FAF7F2;
-      --surface: #F2ECE3;
-      --card: #FFFFFF;
-      --ink: #1F2A24;
-      --ink-muted: #526058;
-      --sage: #3F5E4D;
-      --sage-dark: #2C4336;
-      --sage-soft: #E5EDE7;
-      --lotus: #B46A55;
-      --lotus-soft: #F6EAE5;
-      --border: #E0D8CC;
+      --bg: #FBF5EC;
+      --surface: #F1E6D6;
+      --card: #FFFDF9;
+      --ink: #352820;
+      --ink-muted: #6A584B;
+      --sage: #A65D43;
+      --sage-dark: #864731;
+      --sage-soft: #F3E2D8;
+      --lotus: #8A623B;
+      --lotus-soft: #F6EBDC;
+      --border: #E2D3C0;
       --radius: 16px;
       --radius-sm: 10px;
-      --shadow: 0 12px 32px rgba(31, 42, 36, 0.06);
-      --shadow-sm: 0 4px 14px rgba(31, 42, 36, 0.05);
-      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
-      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      --shadow: 0 12px 32px rgba(53, 40, 32, 0.08);
+      --shadow-sm: 0 4px 14px rgba(53, 40, 32, 0.05);
+      --serif: "Montserrat", "Nunito Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --sans: "Nunito Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --max-w: 1120px;
       --header-h: 74px;
     }
@@ -98,10 +101,10 @@
       top: 0;
       z-index: 100;
       height: var(--header-h);
-      background: rgba(250, 247, 242, 0.92);
+      background: rgba(251, 245, 236, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(224, 216, 204, 0.8);
+      border-bottom: 1px solid rgba(226, 211, 192, 0.85);
     }
 
     .nav-inner {
@@ -201,7 +204,7 @@
 
     .btn-secondary:hover {
       background: var(--surface);
-      border-color: #CFC4B4;
+      border-color: #CDBAA2;
       color: var(--ink);
     }
 
@@ -210,13 +213,201 @@
       font-size: 0.86rem;
     }
 
+
+    /* Full-bleed atmospheric splash banner inspired by original Lotus Yoga Honolulu splash */
+    .splash-banner {
+      position: relative;
+      width: 100%;
+      min-height: clamp(430px, 72vh, 720px);
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      overflow: hidden;
+      background: linear-gradient(155deg, #3D332D 0%, #584B42 52%, #3A302A 100%);
+    }
+
+    .splash-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 32%;
+      filter: grayscale(80%) sepia(10%) brightness(1.24) contrast(0.98);
+      display: block;
+    }
+
+    .splash-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(38, 30, 25, 0.12) 0%, rgba(38, 30, 25, 0.02) 38%, rgba(38, 30, 25, 0.02) 68%, rgba(38, 30, 25, 0.14) 100%),
+        radial-gradient(ellipse 80% 70% at 50% 50%, rgba(255, 250, 242, 0.04) 0%, rgba(38, 30, 25, 0.06) 100%);
+      pointer-events: none;
+    }
+
+    .splash-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1120px;
+      padding: clamp(56px, 10vh, 108px) 24px clamp(38px, 6.5vh, 68px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .splash-title {
+      font-family: var(--sans);
+      font-weight: 400;
+      font-size: clamp(2.15rem, 6.2vw, 4.75rem);
+      letter-spacing: 0.22em;
+      text-indent: 0.22em;
+      text-transform: uppercase;
+      line-height: 1.15;
+      color: rgba(255, 253, 249, 0.96);
+      text-shadow: 0 2px 24px rgba(28, 22, 18, 0.52), 0 1px 6px rgba(28, 22, 18, 0.28);
+      margin-top: clamp(6px, 2.5vh, 28px);
+    }
+
+    .splash-subtitle {
+      font-family: var(--sans);
+      font-weight: 400;
+      font-size: clamp(0.95rem, 2.15vw, 1.5rem);
+      letter-spacing: 0.4em;
+      text-indent: 0.4em;
+      text-transform: uppercase;
+      color: rgba(255, 253, 249, 0.95);
+      text-shadow: 0 2px 18px rgba(28, 22, 18, 0.56), 0 1px 5px rgba(28, 22, 18, 0.30);
+    }
+
+    .splash-scroll-hint {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      color: rgba(255, 253, 249, 0.72);
+      text-decoration: none;
+      font-size: 0.85rem;
+      line-height: 1;
+      transition: color 0.18s ease, transform 0.18s ease;
+    }
+
+    .splash-scroll-hint:hover {
+      color: #FFFDF9;
+      transform: translate(-50%, 2px);
+    }
+
+    .hero-centered {
+      max-width: 780px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-centered .hero-lead {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-centered .hero-actions {
+      justify-content: center;
+    }
+
+    .hero-centered .hero-facts {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .hero-quote-inline {
+      margin: 28px auto 0;
+      max-width: 560px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-quote-inline p {
+      margin: 0;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--ink);
+    }
+
+    .hero-quote-inline span {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.03em;
+    }
+
+
+    /* Logo divider & structured geometric intro heading (matching original site style) */
+    .intro-logo-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      margin: 0 auto 28px;
+    }
+
+    .intro-logo-divider::before,
+    .intro-logo-divider::after {
+      content: "";
+      width: clamp(44px, 8vw, 68px);
+      height: 1px;
+      background-color: #C48A84;
+      flex-shrink: 0;
+    }
+
+    .intro-divider-img {
+      height: 68px;
+      width: auto;
+      max-width: 110px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .intro-divider-fallback {
+      display: none;
+      width: 64px;
+      height: 64px;
+    }
+
+    .intro-logo-divider.is-missing .intro-divider-img {
+      display: none;
+    }
+
+    .intro-logo-divider.is-missing .intro-divider-fallback {
+      display: block;
+    }
+
+    .hero-centered h1.intro-heading-fixed {
+      font-family: "Montserrat", var(--sans);
+      font-weight: 500;
+      font-style: normal;
+      text-transform: uppercase;
+      letter-spacing: 0.17em;
+      text-indent: 0.17em;
+      font-size: clamp(1.38rem, 2.95vw, 2.25rem);
+      line-height: 1.38;
+      color: #423832;
+      max-width: 28ch;
+      margin: 0 auto 22px;
+    }
+
+    /* Hero intro below splash */
+
     /* Hero */
     .hero {
       position: relative;
       padding: 84px 0 88px;
       background:
-        radial-gradient(ellipse 70% 60% at 88% 18%, rgba(180, 106, 85, 0.12) 0%, rgba(180, 106, 85, 0) 65%),
-        radial-gradient(ellipse 65% 65% at 12% 85%, rgba(63, 94, 77, 0.12) 0%, rgba(63, 94, 77, 0) 62%),
+        radial-gradient(ellipse 70% 60% at 88% 18%, rgba(214, 152, 92, 0.16) 0%, rgba(214, 152, 92, 0) 65%),
+        radial-gradient(ellipse 65% 65% at 12% 85%, rgba(166, 93, 67, 0.13) 0%, rgba(166, 93, 67, 0) 62%),
         var(--bg);
       overflow: hidden;
     }
@@ -290,7 +481,7 @@
     }
 
     .hero-art {
-      background: linear-gradient(155deg, #2F483A 0%, #436150 55%, #5C7263 100%);
+      background: linear-gradient(155deg, #6E4735 0%, #8C5B42 55%, #A67554 100%);
       border-radius: 28px;
       padding: 40px 32px;
       color: #F8F4EE;
@@ -360,9 +551,12 @@
 
     .section-header h2 {
       font-family: var(--serif);
-      font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+      font-size: clamp(1.45rem, 2.6vw, 2.05rem);
       font-weight: 500;
-      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      text-indent: 0.14em;
+      line-height: 1.28;
       margin: 0 0 14px;
       color: var(--ink);
     }
@@ -390,8 +584,10 @@
 
     .card h3 {
       font-family: var(--serif);
-      font-size: 1.32rem;
-      font-weight: 600;
+      font-size: 1.12rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
       margin: 0 0 10px;
       color: var(--ink);
     }
@@ -435,7 +631,9 @@
 
     .bio-name {
       font-family: var(--serif);
-      font-size: 1.9rem;
+      font-size: 1.55rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
       margin: 0 0 4px;
     }
 
@@ -467,7 +665,10 @@
 
     .timeline-card h3 {
       font-family: var(--serif);
-      font-size: 1.3rem;
+      font-size: 1.1rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
       margin: 0 0 20px;
     }
 
@@ -513,7 +714,7 @@
     }
 
     .mini-feature {
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 253, 249, 0.8);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 20px 22px;
@@ -604,7 +805,9 @@
 
     .class-card h3 {
       font-family: var(--serif);
-      font-size: 1.24rem;
+      font-size: 1.08rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
       margin: 0 0 8px;
     }
 
@@ -632,7 +835,9 @@
 
     .schedule-card h3 {
       font-family: var(--serif);
-      font-size: 1.45rem;
+      font-size: 1.22rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
       margin: 0 0 6px;
     }
 
@@ -822,7 +1027,9 @@
 
     .loc-panel h3 {
       font-family: var(--serif);
-      font-size: 1.55rem;
+      font-size: 1.3rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
       margin: 0 0 8px;
     }
 
@@ -892,7 +1099,9 @@
 
     .contact-info-card h3 {
       font-family: var(--serif);
-      font-size: 1.45rem;
+      font-size: 1.24rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
       margin: 0 0 10px;
     }
 
@@ -948,7 +1157,9 @@
 
     .form-card h3 {
       font-family: var(--serif);
-      font-size: 1.45rem;
+      font-size: 1.24rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
       margin: 0 0 6px;
     }
 
@@ -991,7 +1202,7 @@
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--sage);
-      box-shadow: 0 0 0 3px rgba(63, 94, 77, 0.16);
+      box-shadow: 0 0 0 3px rgba(166, 93, 67, 0.18);
       background: #fff;
     }
 
@@ -1015,7 +1226,7 @@
     .form-status.info {
       background: var(--sage-soft);
       color: var(--sage-dark);
-      border: 1px solid rgba(63, 94, 77, 0.25);
+      border: 1px solid rgba(166, 93, 67, 0.28);
     }
 
     .form-status.error {
@@ -1124,7 +1335,7 @@
       margin-top: 4px;
       padding: 2px 7px;
       border-radius: 5px;
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 253, 249, 0.8);
       border: 1px solid var(--border);
       font-size: 0.74rem;
       color: var(--sage-dark);
@@ -1259,7 +1470,7 @@
       object-fit: contain;
       display: block;
       margin-bottom: 8px;
-      background: rgba(250, 247, 242, 0.94);
+      background: rgba(255, 253, 249, 0.96);
       padding: 6px 10px;
       border-radius: 8px;
     }
@@ -1274,7 +1485,7 @@
       position: relative;
       border-radius: 24px;
       overflow: hidden;
-      background: linear-gradient(155deg, #2F483A 0%, #436150 55%, #5C7263 100%);
+      background: linear-gradient(155deg, #6E4735 0%, #8C5B42 55%, #A67554 100%);
       aspect-ratio: 4 / 3;
       box-shadow: var(--shadow);
       border: 1px solid var(--border);
@@ -1417,10 +1628,10 @@
         <img class="brand-logo-img" id="headerLogo" src="images/text4188.png" alt="Lotus Yoga Honolulu logo" />
         <span class="brand-fallback">
           <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M24 8C20.5 14.5 19.5 21 24 29C28.5 21 27.5 14.5 24 8Z" fill="#B46A55" fill-opacity="0.9"/>
-            <path d="M24 29C17.5 23.5 13 18.5 10.5 13C10 20.5 13 27 21.5 31.5L24 29Z" fill="#3F5E4D" fill-opacity="0.85"/>
-            <path d="M24 29C30.5 23.5 35 18.5 37.5 13C38 20.5 35 27 26.5 31.5L24 29Z" fill="#3F5E4D" fill-opacity="0.85"/>
-            <path d="M24 31.5C16.5 31 10.5 28 6.5 24C8 31.5 14.5 36.5 24 37C33.5 36.5 40 31.5 41.5 24C37.5 28 31.5 31 24 31.5Z" fill="#3F5E4D" fill-opacity="0.45"/>
+            <path d="M24 8C20.5 14.5 19.5 21 24 29C28.5 21 27.5 14.5 24 8Z" fill="#A65D43" fill-opacity="0.92"/>
+            <path d="M24 29C17.5 23.5 13 18.5 10.5 13C10 20.5 13 27 21.5 31.5L24 29Z" fill="#8A623B" fill-opacity="0.85"/>
+            <path d="M24 29C30.5 23.5 35 18.5 37.5 13C38 20.5 35 27 26.5 31.5L24 29Z" fill="#8A623B" fill-opacity="0.85"/>
+            <path d="M24 31.5C16.5 31 10.5 28 6.5 24C8 31.5 14.5 36.5 24 37C33.5 36.5 40 31.5 41.5 24C37.5 28 31.5 31 24 31.5Z" fill="#8A623B" fill-opacity="0.42"/>
           </svg>
           <span>Lotus Yoga Honolulu</span>
         </span>
@@ -1447,12 +1658,33 @@
   </header>
 
   <main id="main">
-    <!-- Hero -->
-    <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div>
-          <div class="eyebrow">Ashtanga Yoga · Honolulu, Hawaii</div>
-          <h1>Traditional Ashtanga Yoga in a serene temple sanctuary.</h1>
+    <!-- Full-Bleed Splash Banner (inspired by original Lotus Yoga Honolulu splash) -->
+    <section class="splash-banner" id="home" aria-label="Lotus Yoga Honolulu">
+      <!-- Original hero photo from wp-content/uploads/2019/03/dae-home-hero-crop.jpg -->
+      <img class="splash-photo" src="images/dae-home-hero-crop.jpg" alt="Dae Kim practicing a seated spinal twist outdoors for Lotus Yoga Honolulu" onerror="this.style.display='none'" />
+      <div class="splash-overlay" aria-hidden="true"></div>
+      <div class="splash-content">
+        <div class="splash-title">Lotus Yoga</div>
+        <div class="splash-subtitle">Honolulu</div>
+      </div>
+      <a class="splash-scroll-hint" href="#intro" aria-label="Scroll to introduction">&#8595;</a>
+    </section>
+
+    <!-- Editorial Intro (no repeated hero image) -->
+    <section class="hero" id="intro" style="padding: 64px 0 68px;">
+      <div class="container">
+        <div class="hero-centered">
+          <!-- Centered logo divider matching original site -->
+          <div class="intro-logo-divider" id="introLogoDivider" aria-hidden="true">
+            <img class="intro-divider-img" id="introDividerImg" src="images/text4188.png" alt="Lotus Yoga logo" />
+            <svg class="intro-divider-fallback" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M40 12C33 24 31 36 40 50C49 36 47 24 40 12Z" stroke="#C48A84" stroke-width="1.6"/>
+              <path d="M40 50C28 40 20 30 15 20C14 34 21 47 36 55L40 50Z" stroke="#C48A84" stroke-width="1.6"/>
+              <path d="M40 50C52 40 60 30 65 20C66 34 59 47 44 55L40 50Z" stroke="#C48A84" stroke-width="1.6"/>
+              <path d="M40 55C26 54 15 48 9 41C12 55 24 63 40 64C56 63 68 55 71 41C65 48 54 54 40 55Z" stroke="#C48A84" stroke-width="1.6"/>
+            </svg>
+          </div>
+          <h1 class="intro-heading-fixed">Traditional Ashtanga Yoga in a serene temple sanctuary.</h1>
           <p class="hero-lead">
             Ashtanga Yoga classes for all levels led by Dae Kim, RYT in the peaceful setting of Mu Ryang Sa Temple in Palolo Valley. Scheduled led classes and private sessions are available upon request.
           </p>
@@ -1470,28 +1702,11 @@
               <div class="hero-fact-value">Email 2+ hrs ahead</div>
             </div>
           </div>
-        </div>
-
-        <aside class="hero-visual" aria-label="Lotus Yoga Honolulu featured photo and motto">
-          <!-- Main hero photo from wp-content/uploads/2019/03/dae-home-hero-crop.jpg -->
-          <div class="hero-photo-frame" data-hero-photo>
-            <img src="images/dae-home-hero-crop.jpg" alt="Dae Kim practicing Ashtanga Yoga at Lotus Yoga Honolulu" />
-            <div class="hero-fallback-ui">
-              <svg class="hero-lotus-svg" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:110px;height:110px;margin:0 auto 12px;">
-                <circle cx="90" cy="90" r="76" stroke="#FAF7F2" stroke-opacity="0.22" stroke-width="1"/>
-                <path d="M90 36C76 60 72 86 90 116C108 86 104 60 90 36Z" fill="#FAF7F2" fill-opacity="0.92"/>
-                <path d="M90 116C66 96 48 76 38 54C36 84 49 109 81 125L90 116Z" fill="#E3B3A4" fill-opacity="0.88"/>
-                <path d="M90 116C114 96 132 76 142 54C144 84 131 109 99 125L90 116Z" fill="#E3B3A4" fill-opacity="0.88"/>
-                <path d="M90 125C62 123 39 112 24 96C30 125 54 143 90 145C126 143 150 125 156 96C141 112 118 123 90 125Z" fill="#FAF7F2" fill-opacity="0.45"/>
-              </svg>
-              <div style="font-size:0.84rem;opacity:0.9;">Main hero image<br /><code style="background:rgba(255,255,255,0.16);padding:2px 8px;border-radius:5px;display:inline-block;margin-top:6px;">images/dae-home-hero-crop.jpg</code></div>
-            </div>
-          </div>
-          <div class="hero-caption-bar">
+          <div class="hero-quote-inline">
             <p>“No matter how you arrive, you will leave knowing you improved yourself.”</p>
             <span>Traditional Mysore-lineage counting &amp; breath</span>
           </div>
-        </aside>
+        </div>
       </div>
     </section>
 
@@ -2064,6 +2279,15 @@
         const dropLogo = () => headerBrand.classList.remove("has-logo");
         if (headerLogo.complete && headerLogo.naturalWidth === 0) dropLogo();
         headerLogo.addEventListener("error", dropLogo);
+      }
+
+      // Intro divider logo fallback if images/text4188.png isn't present yet
+      const introDivider = document.getElementById("introLogoDivider");
+      const introDividerImg = document.getElementById("introDividerImg");
+      if (introDivider && introDividerImg) {
+        const markDividerMissing = () => introDivider.classList.add("is-missing");
+        if (introDividerImg.complete && introDividerImg.naturalWidth === 0) markDividerMissing();
+        introDividerImg.addEventListener("error", markDividerMissing);
       }
 
       // Main hero photo fallback if images/dae-home-hero-crop.jpg isn't present yet
